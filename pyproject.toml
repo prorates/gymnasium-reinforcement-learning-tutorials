@@ -48,11 +48,9 @@ packages = ["src/rl_tutorials"]
 
 [tool.ruff]
 line-length = 100
-# 100 matches the formatting of the class-M files claude-meta broadcasts. Without it ruff
-# defaults to 88 and `pre-commit run --all-files` reformats all 31 delivered files,
-# guaranteeing a conflict on the next broadcast.
+# 100 matches the formatting of the class-M files claude-meta broadcasts (ruff's default is 88).
 #
-# Those same trees are excluded from linting AND formatting: they are meta-owned, arrive by
+# Those trees are excluded from linting AND formatting: they are meta-owned, arrive by
 # broadcast, need Python 3.14 (they run under `uv run --script`, not this project's 3.13),
 # and any fix we make here becomes a 3-way conflict on the next delivery. A finding in them
 # goes to `/alemax:feedback`, not to a local edit.
