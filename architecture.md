@@ -93,7 +93,7 @@ claude-meta (class M). Do not edit them to fix a lint finding or a bug — the p
 is a 3-way merge, so a local edit becomes a conflict on the next delivery. Report through
 `/alemax:feedback` instead, and let the fix arrive by broadcast.
 
-This is why `[tool.ruff.lint] exclude` lists `bin/**` and `.claude/**`: 96 of the 100 findings
-on the first lint run lived there. They are still format-checked, because `line-length = 100`
-matches how meta formats them — without that setting ruff defaults to 88 and rewrites all 31
-delivered files.
+This is why `[tool.ruff] extend-exclude` lists `bin`, `.claude`, `.agents` and `plugins`: 96 of
+the 100 findings on the first lint run lived there, and the delivered scripts need Python 3.14
+(they run under `uv run --script`) while this project stays on 3.13. They are neither linted nor
+format-checked here.
