@@ -52,14 +52,13 @@ line-length = 100
 # defaults to 88 and `pre-commit run --all-files` reformats all 31 delivered files,
 # guaranteeing a conflict on the next broadcast.
 #
-# Those same trees are excluded from LINTING (not from `format --check`, which they pass):
-# they are meta-owned, arrive by broadcast, and any fix we make here becomes a 3-way
-# conflict on the next delivery. A finding in them goes to `/alemax:feedback`, not to a
-# local edit. 96 of the 100 findings on the first run lived here.
-extend-exclude = [".venv"]
+# Those same trees are excluded from linting AND formatting: they are meta-owned, arrive by
+# broadcast, need Python 3.14 (they run under `uv run --script`, not this project's 3.13),
+# and any fix we make here becomes a 3-way conflict on the next delivery. A finding in them
+# goes to `/alemax:feedback`, not to a local edit.
+extend-exclude = [".venv", "bin", ".claude", ".agents", "plugins"]
 
 [tool.ruff.lint]
-exclude = ["bin/**", ".claude/**", ".agents/**", "plugins/**"]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 
 [tool.mypy]
