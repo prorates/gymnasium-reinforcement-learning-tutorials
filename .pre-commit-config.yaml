@@ -23,18 +23,22 @@ repos:
 
   # Python
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.3
+    rev: v0.17.7
     hooks:
       - id: ruff-check
         args: ["--fix"]
       - id: ruff-format
 
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+  # mypy runs in the project's own environment, as CI does: the isolated mirrors-mypy
+  # environment has no torch, so nn.Module resolves to Any and strict mode fails.
+  - repo: local
     hooks:
       - id: mypy
-        additional_dependencies: []
-        files: ^src/
+        name: mypy
+        entry: uv run --locked mypy src
+        language: system
+        files: ^src/.*\.pyi?$
+        pass_filenames: false
 
   # Bash
   - repo: https://github.com/shellcheck-py/shellcheck-py
@@ -43,7 +47,7 @@ repos:
       - id: shellcheck
 
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.13.1-1
+    rev: v3.15.0-1
     hooks:
       - id: shfmt
         args: ["-i", "2", "-ci", "-bn", "-d"]
